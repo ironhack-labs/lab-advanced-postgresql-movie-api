@@ -88,6 +88,7 @@ JOIN peliculas p ON p.titulo = r.titulo;
 ```
 
 Verifica que tienes datos:
+
 ```sql
 SELECT COUNT(*) FROM peliculas;
 SELECT COUNT(*) FROM resenas;
@@ -113,6 +114,8 @@ ORDER BY p.anio DESC;
 ```
 
 **Pregunta**: ¿Por qué usamos `LEFT JOIN` en lugar de `INNER JOIN`? ¿Qué filas se perderían con `INNER JOIN`?
+
+- Porque lo que queremos es acceder a todos los datos de la pelicula y añadir información de directores y generos. Si hicieramos INNER JOIN solo veríamos la información relacionada entre ellas.
 
 ### Paso 2: Películas con número de reseñas y puntuación media
 
@@ -193,6 +196,8 @@ ORDER BY diferencia DESC;
 
 **Pregunta**: ¿Qué películas tienen usuarios más entusiastas que la crítica? ¿Y al revés?
 
+- La película que tiene usuarios más entusiastas que la crítica es "Roma"; mientras que "Inception" tiene menos críticas de entusiastas.
+
 ## Parte 4: Funciones de ventana
 
 ### Paso 6: RANK — ranking de películas por género
@@ -239,6 +244,8 @@ ORDER BY d.nombre, p.anio;
 ```
 
 **Pregunta**: ¿Qué directores tienen una trayectoria ascendente (cada película mejor que la anterior)?
+
+- El director con trayectoria ascendentes es "Denis Villeneuve", mientras que "Christopher Nolan" tiene una trayectoria descendente.
 
 ### Paso 8: NTILE — cuartiles de películas por nota
 
@@ -405,12 +412,12 @@ const estadisticasDirectores = async (req, res, next) => {
       GROUP BY d.id, d.nombre
       HAVING COUNT(p.id) >= 1
       ORDER BY nota_media DESC
-    `)
-    res.json(rows)
+    `);
+    res.json(rows);
   } catch (err) {
-    next(err)
+    next(err);
   }
-}
+};
 
 // GET /api/estadisticas/generos
 const estadisticasGeneros = async (req, res, next) => {
@@ -430,25 +437,25 @@ const estadisticasGeneros = async (req, res, next) => {
       SELECT *, RANK() OVER (ORDER BY nota_media DESC NULLS LAST) AS ranking
       FROM stats
       ORDER BY ranking
-    `)
-    res.json(rows)
+    `);
+    res.json(rows);
   } catch (err) {
-    next(err)
+    next(err);
   }
-}
+};
 
 module.exports = {
   // ... exports anteriores ...
   estadisticasDirectores,
-  estadisticasGeneros
-}
+  estadisticasGeneros,
+};
 ```
 
 Añade las rutas en `src/routes/estadisticas.js` (o donde tengas las estadísticas):
 
 ```javascript
-router.get('/directores', estadisticasDirectores)
-router.get('/generos', estadisticasGeneros)
+router.get("/directores", estadisticasDirectores);
+router.get("/generos", estadisticasGeneros);
 ```
 
 ## Parte 8: Reflexión
