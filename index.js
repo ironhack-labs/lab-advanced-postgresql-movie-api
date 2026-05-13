@@ -5,7 +5,7 @@ const express = require('express')
 
 const peliculasRouter = require('./src/routes/peliculas')
 const authRouter = require('./src/routes/auth')
-const { obtenerEstadisticas } = require('./src/controllers/peliculasController')
+const estadisticasRouter = require('./src/routes/estadisticas')
 const errorHandler = require('./src/middleware/errorHandler')
 
 const app = express()
@@ -15,8 +15,7 @@ app.use(express.json())
 
 app.use('/api/auth', authRouter)
 app.use('/api/peliculas', peliculasRouter)
-
-app.get('/api/estadisticas', obtenerEstadisticas)
+app.use('/api/estadisticas', estadisticasRouter)
 
 app.get('/', (req, res) => {
   res.json({
@@ -29,7 +28,9 @@ app.get('/', (req, res) => {
       'DELETE /api/peliculas/:id',
       'GET /api/peliculas/:id/resenas',
       'POST /api/peliculas/:id/resenas',
-      'GET /api/estadisticas'
+      'GET /api/estadisticas',
+      'GET /api/estadisticas/directores',
+      'GET /api/estadisticas/generos'
     ]
   })
 })

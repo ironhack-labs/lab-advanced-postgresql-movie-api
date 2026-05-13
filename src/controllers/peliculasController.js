@@ -58,6 +58,26 @@ const obtenerEstadisticas = async (req, res, next) => {
   }
 }
 
+const estadisticasDirectores = async (req, res, next) => {
+  try {
+    const stats = await peliculaService.obtenerEstadisticasDirectores()
+    res.json(stats)
+  } catch (err) {
+    next(err)
+  }
+}
+
+const estadisticasGeneros = async (req, res, next) => {
+  try {
+    const stats = await peliculaService.obtenerEstadisticasGeneros()
+    res.json(stats)
+  } catch (err) {
+    next(err)
+  }
+}
+
+
+
 const listarResenas = async (req, res, next) => {
   try {
     const peliculaId = Number(req.params.id)
@@ -85,6 +105,8 @@ module.exports = {
   actualizarPelicula,
   eliminarPelicula,
   obtenerEstadisticas,
+  estadisticasDirectores,
+  estadisticasGeneros,
   listarResenas,
   crearResena
 }
